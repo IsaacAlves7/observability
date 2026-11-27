@@ -573,23 +573,40 @@ A interface web do Zabbix oferece dashboards personalizáveis, gráficos, mapas 
 Além disso, o Zabbix é gratuito sob licença GPL, o que atrai a comunidade de software livre e permite personalizações sem custo de licença. No entanto, também existem serviços comerciais e suporte oferecidos pela empresa Zabbix SIA para empresas que desejam assistência profissional ou hospedagem gerenciada. O Zabbix é uma solução madura, ativa desde os anos 2000, com uma base sólida de usuários e ampla documentação. Em um mundo onde manter a disponibilidade e o desempenho dos sistemas é essencial para os negócios, o Zabbix se consolida como uma ferramenta completa e confiável para garantir que tudo esteja funcionando como deveria.
 
 Zabbix agent e Zabbix server erros comuns – O que fazer?
+
 SLA -  Downtime e Uptime 
+
 SLA - Indisponibilidade com mais de 1 filho 
+
 Coleta agendada
+
 Manutenção de hosts boas práticas
+
 Triggers min, max, med e outras eventos e recuperação 
+
 SNMP Trap e preprocessing
+
 Monitoramento expert – HTTP agent
+
 Monitoramento expert – Item dependente
+
 GRAFANA  - Organizações e Usuários
+
 GRAFANA  - DASHBOARD por cliente
+
 AUTENTICAÇÃO ZABBIX Active directory
+
 BANCO DE DADOS – Monitoramento de banco de dados SQLSERVER via ODBC
+
 ZABBIX 5.0 LTS em Breve
+
 ALTA DISPONIBILIDADE em Breve
 
+<img width="1364" height="787" alt="Captura de tela 2026-11-27 205047" src="https://github.com/user-attachments/assets/ebae2001-74b4-468e-9264-1239fa049dc3" />
+
+
 # 🟩 New Relic
-<a href=""><img src="" align="right" height="77"></a>
+<a href=""><img src="https://www.svgrepo.com/show/354111/new-relic.svg" align="right" height="77"></a>
 
 **New Relic** é uma plataforma de observabilidade e monitoramento de desempenho de aplicações (APM — Application Performance Monitoring) que permite a desenvolvedores, engenheiros de software, operadores de infraestrutura e equipes de negócios acompanharem em tempo real o comportamento de seus sistemas digitais. 
 
