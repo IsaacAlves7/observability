@@ -572,7 +572,426 @@ A interface web do Zabbix oferece dashboards personalizáveis, gráficos, mapas 
 
 Além disso, o Zabbix é gratuito sob licença GPL, o que atrai a comunidade de software livre e permite personalizações sem custo de licença. No entanto, também existem serviços comerciais e suporte oferecidos pela empresa Zabbix SIA para empresas que desejam assistência profissional ou hospedagem gerenciada. O Zabbix é uma solução madura, ativa desde os anos 2000, com uma base sólida de usuários e ampla documentação. Em um mundo onde manter a disponibilidade e o desempenho dos sistemas é essencial para os negócios, o Zabbix se consolida como uma ferramenta completa e confiável para garantir que tudo esteja funcionando como deveria.
 
-Zabbix agent e Zabbix server erros comuns – O que fazer?
+Zabbix agent e Zabbix server erros comuns – O que fazer? Como resolver? O Zabbix é uma ferramenta de monitoramento que depende da comunicação entre o Zabbix Server, o Zabbix Agent e os hosts monitorados.
+
+Quando ocorre algum problema, é comum aparecerem mensagens como ZBX\_NOT\_AVAILABLE, Connection refused, Get value from agent failed ou No data.
+
+A seguir, veja os erros mais comuns, suas causas e como diagnosticar e corrigir cada um.
+
+1. Erros comuns do Zabbix Agent
+
+1.1. ZBX\_NOT\_AVAILABLE
+
+Erro de comunicaçãoMensagem:
+
+text
+
+```text
+ZBX_NOT_AVAILABLE
+```
+
+Possíveis causas:
+
+- O serviço Zabbix Agent está parado.
+- A porta TCP 10050 está bloqueada.
+- O endereço IP do servidor está incorreto.
+- O firewall está impedindo a comunicação.
+- O agente não está configurado corretamente.
+
+Como resolver:
+
+Linux:
+
+bash
+
+```bash
+systemctl status zabbix-agent
+systemctl restart zabbix-agent
+systemctl enable zabbix-agent
+```
+
+Verifique se a porta está ouvindo:
+
+bash
+
+```bash
+ss -tlnp | grep 10050
+```
+
+Teste a comunicação a partir do servidor:
+
+bash
+
+```bash
+zabbix_get -s IP_DO_HOST -k agent.ping
+```
+
+Resultado esperado:
+
+text
+
+```text
+1
+```
+
+1.2. Connection refused
+
+Conexão recusadaMensagem:
+
+text
+
+```text
+Connection refused
+```
+
+Possíveis causas:
+
+- O agente não está em execução.
+- A porta 10050 não está aberta.
+- O agente está escutando somente em localhost.
+- Existe uma configuração incorreta de rede.
+
+Como resolver:
+
+Verifique o arquivo de configuração:
+
+bash
+
+```bash
+nano /etc/zabbix/zabbix_agentd.conf
+```
+
+Confira principalmente:
+
+ini
+
+```ini
+Server=IP_DO_ZABBIX_SERVER
+ServerActive=IP_DO_ZABBIX_SERVER
+Hostname=NOME_DO_HOST
+ListenPort=10050
+```
+
+Depois reinicie:
+
+bash
+
+```bash
+systemctl restart zabbix-agent
+```
+
+1.3. Hostname does not match
+
+Mensagem:
+
+text
+
+```text
+host [NOME_DO_HOST] not found
+```
+
+Possível causa:
+
+O nome configurado no agente é diferente do nome cadastrado no frontend do Zabbix.
+
+Como resolver:
+
+Confira:
+
+bash
+
+```bash
+grep "^Hostname=" /etc/zabbix/zabbix_agentd.conf
+```
+
+No frontend do Zabbix, acesse:
+
+- Data collection (ou Configuration, dependendo da versão).
+- Hosts.
+- Selecione o equipamento.
+- Confira o campo Host name.
+
+Os nomes precisam corresponder exatamente quando utilizado o modo ativo.
+
+### 1.4. Failed to connect to server
+
+Mensagem:
+
+text
+
+```text
+cannot connect to [IP_DO_SERVIDOR]:10051
+```
+
+Possíveis causas:
+
+- Zabbix Server parado.
+- Porta TCP 10051 bloqueada.
+- IP incorreto no parâmetro ServerActive.
+- Problemas de conectividade entre agente e servidor.
+
+Como resolver:
+
+No servidor:
+
+bash
+
+```bash
+systemctl status zabbix-server
+ss -tlnp | grep 10051
+```
+
+No agente:
+
+bash
+
+```bash
+nc -vz IP_DO_ZABBIX_SERVER 10051
+```
+
+2. Erros comuns do Zabbix Server
+
+2.1. Zabbix Server is not running
+
+Serviço indisponívelPossíveis causas:
+
+- Serviço parado ou encerrado inesperadamente.
+- Erro no arquivo de configuração.
+- Problema de conexão com o banco de dados.
+- Falta de memória ou recursos no servidor.
+
+Como resolver:
+
+bash
+
+```bash
+systemctl status zabbix-server
+```
+
+Verifique os logs:
+
+bash
+
+```bash
+tail -f /var/log/zabbix/zabbix_server.log
+```
+
+Tente reiniciar:
+
+bash
+
+```bash
+systemctl restart zabbix-server
+```
+
+2.2. Cannot connect to database
+
+Mensagem:
+
+text
+
+```text
+Cannot connect to the database
+```
+
+Possíveis causas:
+
+- MySQL ou PostgreSQL parado.
+- Credenciais incorretas.
+- Banco de dados indisponível.
+- Problemas de rede entre Zabbix Server e banco.
+
+Como resolver:
+
+Verifique o serviço:
+
+bash
+
+```bash
+systemctl status mariadb
+```
+
+Ou:
+
+bash
+
+```bash
+systemctl status postgresql
+```
+
+Confira as configurações:
+
+bash
+
+```bash
+grep -E "^(DBHost|DBName|DBUser|DBPort)=" \
+/etc/zabbix/zabbix_server.conf
+```
+
+Verifique também se o usuário e a senha estão corretos.
+
+2.3. Zabbix Server está lento
+
+Sintomas:
+
+- Gráficos demoram para atualizar.
+- Dados chegam atrasados.
+- Filas de processamento aumentam.
+- Alertas são disparados com atraso.
+
+Possíveis causas:
+
+- Poucos processos de coleta.
+- Banco de dados sobrecarregado.
+- Alto volume de itens monitorados.
+- Falta de CPU ou memória.
+- Histórico e tendências consumindo muitos recursos.
+
+Como resolver:
+
+Verifique a fila no frontend:
+
+Monitoring → Queue.
+
+Confira os parâmetros no arquivo:
+
+bash
+
+```bash
+nano /etc/zabbix/zabbix_server.conf
+```
+
+Alguns parâmetros importantes:
+
+ini
+
+```ini
+StartPollers=10
+StartPingers=5
+StartTrappers=5
+CacheSize=256M
+HistoryCacheSize=128M
+```
+
+Os valores acima são apenas exemplos. Ajuste conforme a capacidade do servidor e os indicadores de utilização.
+
+2.4. `Too many processes`
+
+Mensagem:
+
+text
+
+```text
+cannot fork: Resource temporarily unavailable
+```
+
+Possíveis causas:
+
+- Limite de processos atingido.
+- Pouca memória disponível.
+- Quantidade excessiva de processos do Zabbix.
+- Limites do sistema operacional.
+
+Como resolver:
+
+Verifique os processos:
+
+bash
+
+```bash
+ps aux | grep zabbix
+```
+
+Verifique a memória:
+
+bash
+
+```bash
+free -h
+```
+
+Verifique os limites:
+
+bash
+
+```bash
+ulimit -a
+```
+
+Não aumente indiscriminadamente a quantidade de processos: primeiro identifique qual componente está consumindo recursos.
+
+3. Portas importantes do Zabbix: Uma das causas mais frequentes de falhas é o bloqueio de portas no firewall.
+
+TCP 10050
+
+Agent
+
+Comunicação passiva: Zabbix Server solicita informações ao Agent.TCP 10051
+
+Server
+
+Comunicação ativa: Agent envia informações ao Server e solicita verificações ativas.TCP 3306
+
+MySQL / MariaDB
+
+Comunicação com o banco de dados, quando utilizado.TCP 5432
+
+PostgreSQL
+
+Comunicação com PostgreSQL, quando utilizado.
+
+Atenção: as portas do banco devem ser liberadas somente quando necessárias e preferencialmente restritas à rede dos servidores autorizados.
+
+4. Checklist para diagnosticar problemas: Quando um host aparecer como indisponível no Zabbix, siga esta sequência:
+
+Checklist de diagnóstico (0/10 concluídos)
+
+- [ ] Verificar se o Zabbix Agent está em execução.
+- [ ] Verificar se o Zabbix Server está em execução.
+- [ ] Conferir os parâmetros Server e ServerActive.
+- [ ] Conferir se o Hostname corresponde ao cadastrado no frontend.
+- [ ] Testar conectividade entre Agent e Server.
+- [ ] Verificar as portas 10050 e 10051.
+- [ ] Verificar firewall e regras de rede.
+- [ ] Analisar os logs do Agent e do Server.
+- [ ] Verificar conexão com o banco de dados.
+- [ ] Testar novamente o item agent.ping.
+
+ Reiniciar checklist
+
+5. Comandos úteis para administração
+
+| Objetivo | Comando |
+| --- | --- |
+| Ver status do Agent | `systemctl status zabbix-agent` |
+| Reiniciar Agent | `systemctl restart zabbix-agent` |
+| Ver status do Server | `systemctl status zabbix-server` |
+| Reiniciar Server | `systemctl restart zabbix-server` |
+| Consultar log do Agent | `tail -f /var/log/zabbix/zabbix_agentd.log` |
+| Consultar log do Server | `tail -f /var/log/zabbix/zabbix_server.log` |
+| Ver portas abertas | `ss -tlnp` |
+| Testar Agent | `zabbix_get -s IP_DO_HOST -k agent.ping` |
+
+Observação: no Zabbix Agent 2, o serviço normalmente é `zabbix-agent2` e o arquivo de configuração é `/etc/zabbix/zabbix_agent2.conf`.
+
+6. Documentação oficial Para aprofundar o diagnóstico:
+
+- [Zabbix Agent – Documentação oficial](<https://www.zabbix.com/documentation/current/en/manual/concepts/agent?utm_source=chatgpt.com>).
+- [Zabbix Server – Documentação oficial](<https://www.zabbix.com/documentation/current/en/manual/concepts/server?utm_source=chatgpt.com>).
+- [Protocolos de verificações ativas e passivas](<https://www.zabbix.com/documentation/current/pt/manual/concepts/agent/active_passive_protocol?utm_source=chatgpt.com>).
+- [Diagnóstico de problemas de criptografia TLS](<https://www.zabbix.com/documentation/current/en/manual/encryption/troubleshooting?utm_source=chatgpt.com>).
+- [Configuração de interfaces indisponíveis](<https://www.zabbix.com/documentation/current/en/manual/appendix/items/unreachability?utm_source=chatgpt.com>).
+
+7. Vamos aprofundar? Posso também ajudar a montar um guia prático de troubleshooting do Zabbix, com comandos Linux, exemplos reais de erros e soluções passo a passo.
+
+Uma informação importante para direcionar os comandos: qual versão você utiliza?
+
+- Zabbix 5.0
+- Zabbix 6.0 LTS
+- Zabbix 6.4
+- Zabbix 7.0 LTS
+- Zabbix 7.4
+- Zabbix 8.0
 
 SLA -  Downtime e Uptime 
 
