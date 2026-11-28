@@ -713,7 +713,7 @@ No frontend do Zabbix, acesse:
 
 Os nomes precisam corresponder exatamente quando utilizado o modo ativo.
 
-### 1.4. Failed to connect to server
+1.4. Failed to connect to server
 
 Mensagem:
 
