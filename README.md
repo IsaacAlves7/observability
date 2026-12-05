@@ -115,8 +115,6 @@ No contexto do DevOps, a observabilidade geralmente é considerada uma prática 
 
 Portanto, logging, monitoring e observabilidade são práticas contínuas que permeiam todo o ciclo de vida do software, desde o desenvolvimento até a operação contínua. 
 
-<img src="https://github.com/IsaacAlves7/DevSecOps/assets/61624336/c95b4eb3-6929-4fae-a3b6-a3a96a922e57" align="right" height="177">
-
 Vamos imaginar a seguinte situação: Calculadora online
 
 Você tem a sua aplicação e os usuários que estão utilizando a sua aplicação. Vamos supor que um usuário tomou um erro, e esse usuário pode mandar um feedback, enviar um email alertando ao time de suporte sobre o ocorrido. Pensando em um exemplo mais simples de aplicação para esse caso, vamos supor que sua aplicação é uma calculadora online, onde as operações de adição, subtração e multiplicação são atendidas com sucesso, mas a falha ocorre na divisão para aquele usuário específico. Daí você faz um teste e revisa as possíveis causas e não encontra nada assim como nos outros últimos usuários. Daí, logo aparecem mais casos de erros semelhantes em outros usuários, e novamente, podem te avisar ou não te avisar sobre o que está acontecendo esse erro. Uma possível explicação para esse erro é que o número de usuários aumentou e seu servidor não está conseguindo dar vazão a esse total de usuários, o erro mais comum é conhecido como "erro de sobrecarga". Pode ser o banco de dados que não consegue suportar esses milhões de acessos ou o próprio servidor. 
