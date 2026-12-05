@@ -562,7 +562,7 @@ Se quiser, também posso te explicar **a relação entre MTTR, MTBF e disponibil
 
 <a href=""><img src="https://www.vectorlogo.zone/logos/zabbix/zabbix-ar21.svg" align="right" height="77"></a>
 
-**Zabbix** é uma plataforma de monitoramento de código aberto usada para acompanhar o desempenho e a disponibilidade de servidores, redes, aplicações, serviços em nuvem e outros componentes de infraestrutura de TI. Ele permite coletar, armazenar, analisar e visualizar métricas em tempo real, alertando administradores quando algo foge do comportamento esperado, como aumento de uso de CPU, queda de serviços, problemas de disco, falhas de conectividade ou qualquer outro evento que comprometa a operação de sistemas. 
+**Zabbix** é uma plataforma de monitoramento de código aberto usada para acompanhar o desempenho e a disponibilidade de servidores, redes, aplicações, serviços em nuvem e outros componentes de infraestrutura de TI, identificando problemas antes que causem grandes impactos. Ele permite coletar, armazenar, analisar e visualizar métricas em tempo real, alertando administradores quando algo foge do comportamento esperado, como aumento de uso de CPU, queda de serviços, problemas de disco, falhas de conectividade ou qualquer outro evento que comprometa a operação de sistemas.
 
 Por ser altamente configurável e escalável, o Zabbix é amplamente utilizado por empresas de diversos tamanhos, desde pequenos negócios até grandes corporações e instituições públicas.
 
@@ -572,9 +572,18 @@ A interface web do Zabbix oferece dashboards personalizáveis, gráficos, mapas 
 
 Além disso, o Zabbix é gratuito sob licença GPL, o que atrai a comunidade de software livre e permite personalizações sem custo de licença. No entanto, também existem serviços comerciais e suporte oferecidos pela empresa Zabbix SIA para empresas que desejam assistência profissional ou hospedagem gerenciada. O Zabbix é uma solução madura, ativa desde os anos 2000, com uma base sólida de usuários e ampla documentação. Em um mundo onde manter a disponibilidade e o desempenho dos sistemas é essencial para os negócios, o Zabbix se consolida como uma ferramenta completa e confiável para garantir que tudo esteja funcionando como deveria.
 
-Zabbix agent e Zabbix server erros comuns – O que fazer? Como resolver? O Zabbix é uma ferramenta de monitoramento que depende da comunicação entre o Zabbix Server, o Zabbix Agent e os hosts monitorados.
+O Zabbix funciona basicamente com estes componentes:
+
+- Zabbix Server: recebe e processa os dados de monitoramento.
+- Zabbix Agent: instalado nos computadores e servidores monitorados.
+- Dashboard: painel onde você acompanha o ambiente.
+- Triggers: regras que identificam situações problemáticas.
+- Alerts: notificações quando algum problema acontece.
+- Graphs: gráficos de memória, CPU, disco e rede.
 
 <img width="1920" height="989" alt="image" src="https://github.com/user-attachments/assets/1bfeef89-5231-4500-b45a-527dc5b1afca" />
+
+Zabbix agent e Zabbix server erros comuns – O que fazer? Como resolver? O Zabbix é uma ferramenta de monitoramento que depende da comunicação entre o Zabbix Server, o Zabbix Agent e os hosts monitorados.
 
 Quando ocorre algum problema, é comum aparecerem mensagens como ZBX\_NOT\_AVAILABLE, Connection refused, Get value from agent failed ou No data.
 
