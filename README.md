@@ -574,6 +574,8 @@ Além disso, o Zabbix é gratuito sob licença GPL, o que atrai a comunidade de 
 
 Zabbix agent e Zabbix server erros comuns – O que fazer? Como resolver? O Zabbix é uma ferramenta de monitoramento que depende da comunicação entre o Zabbix Server, o Zabbix Agent e os hosts monitorados.
 
+<img width="1920" height="989" alt="image" src="https://github.com/user-attachments/assets/1bfeef89-5231-4500-b45a-527dc5b1afca" />
+
 Quando ocorre algum problema, é comum aparecerem mensagens como ZBX\_NOT\_AVAILABLE, Connection refused, Get value from agent failed ou No data.
 
 A seguir, veja os erros mais comuns, suas causas e como diagnosticar e corrigir cada um.
