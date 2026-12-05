@@ -943,15 +943,12 @@ Server
 
 Comunicação ativa: Agent envia informações ao Server e solicita verificações ativas.TCP 3306
 
-MySQL / MariaDB
+MySQL / MariaDB: Comunicação com o banco de dados, quando utilizado.TCP 5432
 
-Comunicação com o banco de dados, quando utilizado.TCP 5432
+PostgreSQL: Comunicação com PostgreSQL, quando utilizado.
 
-PostgreSQL
-
-Comunicação com PostgreSQL, quando utilizado.
-
-Atenção: as portas do banco devem ser liberadas somente quando necessárias e preferencialmente restritas à rede dos servidores autorizados.
+> [!Warning]
+> Atenção: as portas do banco devem ser liberadas somente quando necessárias e preferencialmente restritas à rede dos servidores autorizados.
 
 4. Checklist para diagnosticar problemas: Quando um host aparecer como indisponível no Zabbix, siga esta sequência:
 
