@@ -583,7 +583,7 @@ O Zabbix funciona basicamente com estes componentes:
 
 Zabbix agent e Zabbix server erros comuns – O que fazer? Como resolver? O Zabbix é uma ferramenta de monitoramento que depende da comunicação entre o Zabbix Server, o Zabbix Agent e os hosts monitorados.
 
-Quando ocorre algum problema, é comum aparecerem mensagens como ZBX\_NOT\_AVAILABLE, Connection refused, Get value from agent failed ou No data.
+Quando ocorre algum problema, é comum aparecerem mensagens como `ZBX\_NOT\_AVAILABLE`, `Connection refused`, `Get value from agent failed` ou `No data`.
 
 A seguir, veja os erros mais comuns, suas causas e como diagnosticar e corrigir cada um.
 
@@ -990,15 +990,6 @@ Observação: no Zabbix Agent 2, o serviço normalmente é `zabbix-agent2` e o a
 
 7. Vamos aprofundar? Posso também ajudar a montar um guia prático de troubleshooting do Zabbix, com comandos Linux, exemplos reais de erros e soluções passo a passo.
 
-Uma informação importante para direcionar os comandos: qual versão você utiliza?
-
-- Zabbix 5.0
-- Zabbix 6.0 LTS
-- Zabbix 6.4
-- Zabbix 7.0 LTS
-- Zabbix 7.4
-- Zabbix 8.0
-
 SLA -  Downtime e Uptime 
 
 SLA - Indisponibilidade com mais de 1 filho 
@@ -1019,11 +1010,13 @@ GRAFANA  - Organizações e Usuários
 
 GRAFANA  - DASHBOARD por cliente
 
-AUTENTICAÇÃO ZABBIX Active directory
+A **autenticação do Zabbix com Active Directory (AD)** permite que os usuários utilizem suas próprias credenciais corporativas do Windows para acessar a plataforma Zabbix, sem precisar manter uma senha independente dentro do sistema de monitoramento. Essa integração é muito utilizada em empresas, indústrias, data centers, provedores de internet e ambientes de infraestrutura de TI.
 
-BANCO DE DADOS – Monitoramento de banco de dados SQLSERVER via ODBC
+O monitoramento de banco de dados Microsoft SQL Server via ODBC no Zabbix permite acompanhar a disponibilidade, o desempenho, a utilização de recursos e a saúde de bancos de dados utilizando consultas SQL executadas automaticamente.
 
-ZABBIX 5.0 LTS em Breve
+É uma integração muito utilizada em ambientes corporativos, especialmente em empresas que possuem sistemas ERP, aplicações financeiras, sistemas industriais, plataformas de gestão e bancos de dados críticos.
+
+Vamos abordar o funcionamento, a arquitetura, a instalação, as configurações e exemplos de consultas SQL para construir um monitoramento profissional:
 
 ALTA DISPONIBILIDADE em Breve
 
