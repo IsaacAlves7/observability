@@ -593,8 +593,6 @@ A seguir, veja os erros mais comuns, suas causas e como diagnosticar e corrigir 
 
 Erro de comunicaçãoMensagem:
 
-text
-
 ```text
 ZBX_NOT_AVAILABLE
 ```
@@ -611,8 +609,6 @@ Como resolver:
 
 Linux:
 
-bash
-
 ```bash
 systemctl status zabbix-agent
 systemctl restart zabbix-agent
@@ -621,15 +617,11 @@ systemctl enable zabbix-agent
 
 Verifique se a porta está ouvindo:
 
-bash
-
 ```bash
 ss -tlnp | grep 10050
 ```
 
 Teste a comunicação a partir do servidor:
-
-bash
 
 ```bash
 zabbix_get -s IP_DO_HOST -k agent.ping
@@ -637,17 +629,13 @@ zabbix_get -s IP_DO_HOST -k agent.ping
 
 Resultado esperado:
 
-text
-
 ```text
 1
 ```
 
 1.2. Connection refused
 
-Conexão recusadaMensagem:
-
-text
+Conexão recusada - Mensagem:
 
 ```text
 Connection refused
@@ -664,15 +652,11 @@ Como resolver:
 
 Verifique o arquivo de configuração:
 
-bash
-
 ```bash
 nano /etc/zabbix/zabbix_agentd.conf
 ```
 
 Confira principalmente:
-
-ini
 
 ```ini
 Server=IP_DO_ZABBIX_SERVER
@@ -683,8 +667,6 @@ ListenPort=10050
 
 Depois reinicie:
 
-bash
-
 ```bash
 systemctl restart zabbix-agent
 ```
@@ -692,8 +674,6 @@ systemctl restart zabbix-agent
 1.3. Hostname does not match
 
 Mensagem:
-
-text
 
 ```text
 host [NOME_DO_HOST] not found
@@ -706,8 +686,6 @@ O nome configurado no agente é diferente do nome cadastrado no frontend do Zabb
 Como resolver:
 
 Confira:
-
-bash
 
 ```bash
 grep "^Hostname=" /etc/zabbix/zabbix_agentd.conf
@@ -726,8 +704,6 @@ Os nomes precisam corresponder exatamente quando utilizado o modo ativo.
 
 Mensagem:
 
-text
-
 ```text
 cannot connect to [IP_DO_SERVIDOR]:10051
 ```
@@ -743,16 +719,12 @@ Como resolver:
 
 No servidor:
 
-bash
-
 ```bash
 systemctl status zabbix-server
 ss -tlnp | grep 10051
 ```
 
 No agente:
-
-bash
 
 ```bash
 nc -vz IP_DO_ZABBIX_SERVER 10051
@@ -762,7 +734,7 @@ nc -vz IP_DO_ZABBIX_SERVER 10051
 
 2.1. Zabbix Server is not running
 
-Serviço indisponívelPossíveis causas:
+Serviço indisponível, possíveis causas:
 
 - Serviço parado ou encerrado inesperadamente.
 - Erro no arquivo de configuração.
@@ -771,23 +743,17 @@ Serviço indisponívelPossíveis causas:
 
 Como resolver:
 
-bash
-
 ```bash
 systemctl status zabbix-server
 ```
 
 Verifique os logs:
 
-bash
-
 ```bash
 tail -f /var/log/zabbix/zabbix_server.log
 ```
 
 Tente reiniciar:
-
-bash
 
 ```bash
 systemctl restart zabbix-server
@@ -796,8 +762,6 @@ systemctl restart zabbix-server
 2.2. Cannot connect to database
 
 Mensagem:
-
-text
 
 ```text
 Cannot connect to the database
@@ -814,23 +778,17 @@ Como resolver:
 
 Verifique o serviço:
 
-bash
-
 ```bash
 systemctl status mariadb
 ```
 
 Ou:
 
-bash
-
 ```bash
 systemctl status postgresql
 ```
 
 Confira as configurações:
-
-bash
 
 ```bash
 grep -E "^(DBHost|DBName|DBUser|DBPort)=" \
@@ -858,21 +816,15 @@ Possíveis causas:
 
 Como resolver:
 
-Verifique a fila no frontend:
-
-Monitoring → Queue.
+Verifique a fila no frontend: Monitoring → Queue.
 
 Confira os parâmetros no arquivo:
-
-bash
 
 ```bash
 nano /etc/zabbix/zabbix_server.conf
 ```
 
 Alguns parâmetros importantes:
-
-ini
 
 ```ini
 StartPollers=10
@@ -887,8 +839,6 @@ Os valores acima são apenas exemplos. Ajuste conforme a capacidade do servidor 
 2.4. `Too many processes`
 
 Mensagem:
-
-text
 
 ```text
 cannot fork: Resource temporarily unavailable
@@ -905,23 +855,17 @@ Como resolver:
 
 Verifique os processos:
 
-bash
-
 ```bash
 ps aux | grep zabbix
 ```
 
 Verifique a memória:
 
-bash
-
 ```bash
 free -h
 ```
 
 Verifique os limites:
-
-bash
 
 ```bash
 ulimit -a
