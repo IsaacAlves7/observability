@@ -966,6 +966,28 @@ ALTA DISPONIBILIDADE em Breve
 
 <img width="1364" height="787" alt="Captura de tela 2026-11-27 205047" src="https://github.com/user-attachments/assets/ebae2001-74b4-468e-9264-1239fa049dc3" />
 
+Acessos as VMS - Pela própria máquina
+
+Pfsense Matriz -> 192.168.56.254
+Pfsense Filial -> 192.168.56.253
+Zabbix -> 192.168.56.10
+Samba -> 192.168.56.11
+Banco de Dados -> 192.168.56.12
+Centos7 Filial -> 192.168.56.14
+
+IP DAS VMS NA REDE INTERNA NOTO
+
+Pfsense Matriz -> 192.168.99.1
+Pfsense Filial -> 192.168.98.1
+Zabbix -> 192.168.99.10
+Samba -> 192.168.99.11
+Banco de dados -> 192.168.99.12
+Centos Filial -> 192.168.98.14
+
+NETWORK (Redes)
+
+Matriz -> 192.168.99.0/24
+Filial -> 192.168.98.0/24
 
 # 🟩 New Relic
 <a href=""><img src="https://www.svgrepo.com/show/354111/new-relic.svg" align="right" height="77"></a>
