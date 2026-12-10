@@ -133,7 +133,7 @@ Então, o que você faz para analisar esse erro? Você põe log na sua aplicaç�
 
 - <a href="">Apache Log4J</a>: é uma biblioteca de logging de código aberto muito popular em sistemas Java. Ele é usado para registrar informações de eventos em aplicativos, ajudando os desenvolvedores a rastrear problemas, entender o fluxo de execução do código e monitorar o comportamento do sistema em tempo real.
 
-- <a href="">Winston</a>: é uma biblioteca de log para Node.js.
+- <a href="">Winston</a>: é uma biblioteca de log para Node.js. E a Morgan é o middleware que facilita a request HTTP para o logging do Winston.
 
 - <a href="">Monolog</a>: É uma biblioteca de log para PHP.
 
