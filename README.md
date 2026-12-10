@@ -581,6 +581,9 @@ O Zabbix funciona basicamente com estes componentes:
 
 <img width="1920" height="989" alt="image" src="https://github.com/user-attachments/assets/1bfeef89-5231-4500-b45a-527dc5b1afca" />
 
+<details> 
+  <summary><b>⚠️ Troubleshooting</b></summary><br />
+
 Zabbix agent e Zabbix server erros comuns – O que fazer? Como resolver? O Zabbix é uma ferramenta de monitoramento que depende da comunicação entre o Zabbix Server, o Zabbix Agent e os hosts monitorados.
 
 Quando ocorre algum problema, é comum aparecerem mensagens como `ZBX\_NOT\_AVAILABLE`, `Connection refused`, `Get value from agent failed` ou `No data`.
@@ -933,6 +936,8 @@ Observação: no Zabbix Agent 2, o serviço normalmente é `zabbix-agent2` e o a
 - [Configuração de interfaces indisponíveis](<https://www.zabbix.com/documentation/current/en/manual/appendix/items/unreachability?utm_source=chatgpt.com>).
 
 7. Vamos aprofundar? Posso também ajudar a montar um guia prático de troubleshooting do Zabbix, com comandos Linux, exemplos reais de erros e soluções passo a passo.
+
+</details>
 
 SLA -  Downtime e Uptime 
 
