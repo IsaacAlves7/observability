@@ -579,7 +579,12 @@ O Zabbix funciona basicamente com estes componentes:
 - Alerts: notificações quando algum problema acontece.
 - Graphs: gráficos de memória, CPU, disco e rede.
 
-<img width="1920" height="989" alt="image" src="https://github.com/user-attachments/assets/1bfeef89-5231-4500-b45a-527dc5b1afca" />
+<table>
+  <tr>
+    <td><img width="1200" height="695" alt="image" src="https://github.com/user-attachments/assets/5041db88-e5fe-4e63-bc5a-dbd166b14824" /></td>
+    <td><img width="1920" height="989" alt="image" src="https://github.com/user-attachments/assets/1bfeef89-5231-4500-b45a-527dc5b1afca" /></td>
+  </tr>
+</table>
 
 <details> 
   <summary><b>⚠️ Troubleshooting</b></summary><br />
