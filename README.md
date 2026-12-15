@@ -572,8 +572,9 @@ Além disso, o Zabbix é gratuito sob licença GPL, o que atrai a comunidade de 
 
 O Zabbix funciona basicamente com estes componentes:
 
-- Zabbix Server: recebe e processa os dados de monitoramento.
-- Zabbix Agent: instalado nos computadores e servidores monitorados.
+- **Zabbix Server**: recebe e processa os dados de monitoramento. Faz todas as coletas, os horários e os agendamentos.
+- **Zabbix Agent**: instalado nos computadores e servidores monitorados.
+- Banco de dados: Tudo gravado dentro do banco de dados.
 - Dashboard: painel onde você acompanha o ambiente.
 - Triggers: regras que identificam situações problemáticas.
 - Alerts: notificações quando algum problema acontece.
