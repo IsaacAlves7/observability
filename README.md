@@ -1000,6 +1000,67 @@ NETWORK (Redes)
 - Matriz -> 192.168.99.0/24
 - Filial -> 192.168.98.0/24
 
+BACKUP DO BANCO DE DADOS
+
+```sh
+mysqldump -u zabbix -pzabbix zabbix >/home/zabbixbackup.sql
+```
+
+SUPORTE Partition no MYSQL:
+
+```sql
+SELECT plugin_status FROM information_schema.plugins WHERE plugin_name = 'partition';
+```
+
+DEPENDÊNCIAS DE PACOTES
+
+```sh
+sudo apt-get install libdbi-perl
+sudo apt-get install libdatetime-perl
+sudo apt-get install libdbd-mysql-perl
+```
+
+DESABILITAR HOUSEKEEPING:
+
+```sh
+Administration -> General -> Housekeeping
+if
+SELECT FROM_UNIXTIME(MIN(clock)) FROM `history_uint`;
+```
+
+ALTERAR A TABELA HISTÓRICO E PARTICIONAR PARA O DIA ATUAL:
+
+```sh
+ALTER TABLE `history_uint` PARTITION BY RANGE ( clock)
+(PARTITION p2019_09_04 VALUES LESS THAN (UNIX_TIMESTAMP("2019-09-05 00:00:00")) ENGINE = InnoDB);
+```
+
+ALTERAR A TABELA HISTÓRICO E PARTICIONAR PARA O MÊS ATUAL:
+
+```sh
+ALTER TABLE `trends_uint` PARTITION BY RANGE ( clock)
+(PARTITION p2019_09 VALUES LESS THAN (UNIX_TIMESTAMP("2019-10-01 00:00:00")) ENGINE = InnoDB);
+```
+
+VERIFICAR CRIAÇÃO:
+
+```sh
+show create table history_uint;
+show create table trends_uint;
+```
+
+DOWNLOAD DO SCRIPT:
+
+```sh
+wget  https://noto-curso-zabbix.s3-sa-east-1.amazonaws.com/ZABBIX+ULTIMATE/SCRIPT+INSTALL+ZABBIX/mysql_part.pl
+```
+
+CRON AGENDAMENTO:
+
+```sh
+1 0 * * * root /usr/sbin/mysql_part.pl
+```
+
 # 🟩 New Relic
 <a href=""><img src="https://www.svgrepo.com/show/354111/new-relic.svg" align="right" height="77"></a>
 
