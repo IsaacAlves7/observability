@@ -1000,7 +1000,7 @@ NETWORK (Redes)
 - Matriz -> 192.168.99.0/24
 - Filial -> 192.168.98.0/24
 
-BACKUP DO BANCO DE DADOS
+Particionamento MySQL > BACKUP DO BANCO DE DADOS
 
 ```sh
 mysqldump -u zabbix -pzabbix zabbix >/home/zabbixbackup.sql
