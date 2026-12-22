@@ -1003,6 +1003,9 @@ NETWORK (Redes)
 <img width="1918" height="932" alt="Captura de tela 2026-12-08 181545" src="https://github.com/user-attachments/assets/7e2cef22-f8a8-452b-bff6-dc8af269248a" />
 <img width="1909" height="926" alt="Captura de tela 2026-12-08 181531" src="https://github.com/user-attachments/assets/e6015047-362c-429e-a560-ed9e200bd749" />
 
+> [!Note]
+> Ligue as máquinas sequencialmente e copie e cole o IP do Zabbix no puTTy.
+
 Particionamento MySQL > BACKUP DO BANCO DE DADOS
 
 ```sh
