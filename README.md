@@ -1000,6 +1000,9 @@ NETWORK (Redes)
 - Matriz -> 192.168.99.0/24
 - Filial -> 192.168.98.0/24
 
+<img width="1918" height="932" alt="Captura de tela 2026-12-08 181545" src="https://github.com/user-attachments/assets/7e2cef22-f8a8-452b-bff6-dc8af269248a" />
+<img width="1909" height="926" alt="Captura de tela 2026-12-08 181531" src="https://github.com/user-attachments/assets/e6015047-362c-429e-a560-ed9e200bd749" />
+
 Particionamento MySQL > BACKUP DO BANCO DE DADOS
 
 ```sh
